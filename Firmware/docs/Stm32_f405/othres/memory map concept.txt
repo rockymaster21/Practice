@@ -1,0 +1,181 @@
+
+
+Memory map of MCU (STM32F407X)
+===================================
+-> ARM coretx-M4   .
+
+-> width of the system bus is 32-bit
+-> The process can produce 2^32 of different addresses (i.e 4GB)
+-> 0x0000_0000  - 0xFFFF_FFFF
+
+-> when the processer producess 0x4002 0000 on the system bus, It is actucally reffering to the GPIOA registers.
+
+	So each peripheral has its specific address and from that address the specific register addresses are start.
+	example : 
+				0x4002 5000      SPI5  => from this address location SPI registers are accessed
+
+MCU : STM32F407X
+-------------------
+1. what's the base address of AHB1 bus peripheral?
+
+	AHB1_PERI_START_ADDR = 0x4002 0000 
+	AHB1_PERI_END_ADDR   = 0x4007 FFFF
+
+2. what's the base address of GPIOA register?
+	
+	GPIOA_BASE_ADDR  = 0x4002 0000
+
+3. what's the base adderess of RCC engine register of the MCU?
+	
+	RCC_BASE_ADDR    = 0x4002 3800 
+	
+4. what's the base address of the APB1 peripherals?
+	
+	APB1_BASE_ADDR	 = 0x4000 0000 
+
+5. what's the base address of the FLASH memory?
+	
+	FLASH_BASE_ADDR  = 0x0800 0000
+
+6. what's the base address of SRAM2?
+
+	SRAM1 start from the ADDR is 0x2000 0000
+	size of SRAM1 = x bytes
+	base addr of SRAM2 = 0x2000 0000 + x
+	BASE_ADDR_SRAM2    = BASE_ADDR_SRAM1 + SIZE OF SRAM1
+	
+					   = 0X2000 0000 +  0x2001 BFFF
+					   = 0x2001 C000 
+
+7. what's the base address of ADC registers?
+	
+	BASE_ADC_ADDR	=	0x4001 2000 
+	
+	
+MCU Bus Interface:
+-----------------------
+
+I-BUS  -> Instruction bus  => Fetch the instructions from the FLASH
+D-BUS  -> Data bus		   => Fetch the data from the FLASH memory.
+S-BUS  -> System bus	   => Read and write from All peripheral devices
+
+
+file <main.c>
+--------------------------
+#include <string.h>
+#include <stdio.h>
+
+//This is string literal(const data). This will be stored in ROM (Flash memory)
+const char *pMessege = "Hi there, Good Morning!";
+
+//This is not a const data. This will be stored in ROM(FLASH memory)
+const int value = 200;
+
+//This is not a constsnt data. This will be store in SRAM
+char myData[50];
+
+int main()
+{
+	for (uint32_t i = 0; i < strlen(pMessege); i++) {
+			/* This is data copy from FLASH to SRAM */
+			myData[i]  = *(pMessage + i);
+	}
+	for (;;);
+}
+ 
+------------------------------
+
+
+Note : 
+	if the instructions are present between the memory locations 0x000000000 to 0x1FFFFFFC then
+	the Cortex processor will fetch the instructions using I-CODE Interface.
+	
+	if the instructions are present outside of 0x000000000 to 0x1FFFFFFC then the processor fetches 
+	the instructions over the system bus.
+	
+	if the data is present in between the memory locations 0x000000000 to 0x1FFFFFFF, then the processor
+	fetches the data over the D-CODE bus Interface.
+	
+	if the data is present outside 0x00000000 to 0x1FFFFFFF memory locations then, the data will be fetched 
+	over the system bus
+	
+	
+Questions:
+------------
+1. Is it true that, system bus is not connected to FLASH memory?
+Ans: True
+
+2. Processor can fetch instructions from SRAM over I-CODE bus T/F?
+Ans: False
+
+3. System bus can operate at the speed upto 180MHz?
+Ans: True
+
+4. SRAMs are connected to system Bus T/F?
+Ans: True
+
+5. APB1  bus can operate at the speed upto 180MHz?
+Ans: False
+
+6. Let's say i have a peripheral whose datasheet say that, its operating frequency or 
+speed must be above 95MHz, can I connect that peripheral via APB2 bus?
+Ans: False  (because APB2 bus has supports upto 90MHz freq.)
+
+7. processor can fetch instructions as well as data simultaneously from SRAM T/F?
+Ans: False
+
+8. processor can fetch instructions as well as data simultaneously from FLASH T/F?
+Ans: True
+
+9. What is the Max. HCLK clock value of your MCU?
+HCLK -> AHB bus clock
+Ans: 180MHz
+
+10. What is the Max. P1CLK value of your MCU?
+Ans: 45MHz(P1CLK -> APB1 bus)
+
+11. What is the Max. P2CLK value of yur MCU?
+Ans: 90MHz (P2CLK -> APB2 bus)
+
+12. GPIOs processor communicate overAHB1 bus T/F?
+Ans: True
+
+13. USB OTG and processor communicate over AHB2 bus T/F?
+Ans: True
+
+14.USB OTG and GPIOs can communicate to processor concurrently or simultaneously? T/F?
+Ans: False
+
+15. Processor can talk to FLASH memory and SRAM simultaneously T/F?
+Ans:  True
+
+
+clock:
+===========================
+Sources for the clock:
+1) Crystal Oscillator 		(external to the MCU) (High speed external(HSE))
+2) RC Oscillator			(internal to the MCU) (High speed internal (HSI))
+3) PLL (Phase locked Loop) 	(Internal to the MCU)
+
+
+high speed external (HSE):
+==========================
+HSE can be provided to the MCU via a crystal or external source
+(from another circuit or another MCU)
+
+On the STM32-DISC board, HSE is 8MHz provided by the onboard crystal.
+
+On NUCLEO board, HSE is of 8MHz pulled from ST-LINK citcuit.
+
+
+
+Interrupt vector table
+===========================
+
+The table which contains addresses of exceptions.(System exceptions(from CPU) + interrupts)
+(15 sysytem exceptions + 240 interrupts)
+
+
+
+
+

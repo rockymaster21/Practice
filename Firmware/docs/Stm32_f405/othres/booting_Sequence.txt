@@ -1,0 +1,68 @@
+Boot sequence of microcontrller:
+--------------------------------
+	=> The boot sequence of a microcontroller is the series of hardware and 
+	software events that take place from the moment power is
+	applied until the main application code begins to run.
+
+
+	booting sequence can be devided into four parts
+	1. Power on reset
+	2. Memory Aliasing(remapping)
+	3. firmware booting
+	4. Reset Handler
+	
+	
+	1. Clock stabilisation:
+		-> The internal Oscillater or external crystal starts up.
+		-> The CPU waits for a specific nuber of clock cycles to enusre timing is accurate.
+		-> until then this hardware circuitary holds the processor in the reset.
+		-> This process is called the Power On Reset(POR).
+		
+	2. Memory Aliasing(Remapping):
+		-> After the POR Stage MCU comes out of the reset state.
+		-> processor starts pointing from the 0x00000000 address.(default)
+		-> By using this method we can remap the starting address location of boot sequence address.
+		
+		-> This zero address can also be remapped to any other address in the address space with 
+		   the help of remapper hardware.
+		-> The processor still loks for 0x00000000 but now the Remapper hardware window changes 
+		   the address to a new remap address.
+		   
+		-> This results in booting/execution from different address spaces or different applications, 
+		   this is also called Memory aliasing.
+	3. Firmware Booting:
+		-> Processor takes the boot mode selection pin configuration and is ready to fetch 
+		   the instruction from the target address, firmware booting starts
+		   
+		   Boot pins: The hardware samples specific physical pins (e.g BOOT0, BOOT1) to decide 
+		   whether to boot from
+		   
+		   => Main Flash,
+		   => System Memory(internal bootloader)
+		   => SRAM
+		   
+		   - Initialise the stack pointer : The program counter(PC) is loaded with the address
+			 0x00000000 value , memory address pointed by program counter(PC) will be loaded to 
+			 the Main Stack Pointer(MSP).
+			 
+			- Reset Handler:   
+			    PC after 0x00000000 points to the nest instruction which is 0x00000004.
+				
+				The memory map of the ARM based MCU has 0x00000000 as the address to the top of 
+				the stack and 0x00000004 as the Reset Handler.
+				
+				This inital memory map, is part of the memory segment that is called Vector Table.
+			
+			Reset_Handler
+			{
+				// initialize the stacks and CPU Registers
+				
+				// Copies the Memory Data segments from the FLASH to the RAM and fills the BSS segment
+				// variables with 0's
+
+				// initialize peripherals with the default states
+				
+				// initialize the MMU (if available)
+				
+				main();
+			}

@@ -1,0 +1,12 @@
+../drivers/Src/stm32h753xxzi_spi_driver.c:21:6:SPI_PeriClockControl	12
+../drivers/Src/stm32h753xxzi_spi_driver.c:56:6:SPI_Enable	2
+../drivers/Src/stm32h753xxzi_spi_driver.c:80:9:SPI_ConfigValidate	19
+../drivers/Src/stm32h753xxzi_spi_driver.c:144:8:SPI_Init	2
+../drivers/Src/stm32h753xxzi_spi_driver.c:210:6:SPI_Deinit	6
+../drivers/Src/stm32h753xxzi_spi_driver.c:232:6:SPI_StartTransfer	1
+../drivers/Src/stm32h753xxzi_spi_driver.c:255:9:SPI_GetFlagStatus	2
+../drivers/Src/stm32h753xxzi_spi_driver.c:275:6:SPI_sendData	6
+../drivers/Src/stm32h753xxzi_spi_driver.c:323:6:SPI_ReceiveData	6
+../drivers/Src/stm32h753xxzi_spi_driver.c:372:6:SPI_IRQInterruptConfig	1
+../drivers/Src/stm32h753xxzi_spi_driver.c:388:6:SPI_IRQPriorityConfig	1
+../drivers/Src/stm32h753xxzi_spi_driver.c:404:6:SPI_IRQHandling	1

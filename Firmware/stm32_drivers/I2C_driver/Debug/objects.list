@@ -1,0 +1,5 @@
+"./Src/0001SPI_transfer.o"
+"./Startup/startup_stm32h753zitx.o"
+"./drivers/Src/stm32h753xxzi_spi_driver.o"
+"./drivers/Src/stm32h7xxzi_gpio_driver.o"
+"./drivers/Src/stm32h7xxzi_i2c_driver.o"

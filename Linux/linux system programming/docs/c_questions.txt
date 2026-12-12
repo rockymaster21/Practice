@@ -1,0 +1,91 @@
+Q1: Which of the following statements about the C compilation process is incorrect?
+
+A. The preprocessor runs before the compiler proper and can modify the source code textually.
+B. The assembler produces an object file containing machine code and relocation information.
+C. The linker can only combine object files from the same translation unit.
+D. Optimization at the compiler level may change the order of evaluation of side-effect-free expressions.
+
+Ans: C
+
+Q2: You compile a program with:                                  
+gcc -E main.c -o main.i
+gcc -S main.i -o main.s
+gcc -c main.s -o main.o
+gcc main.o -o main
+If you now modify only main.c and rerun all four commands, which generated file(s) will 
+definitely change compared to the previous run?
+
+A. Only main.i
+B. main.i and main.s
+C. main.i, main.s, and main.o
+D. All of main.i, main.s, main.o, and main
+
+Ans: D
+
+Q3  #define SQUARE(x) x * x
+
+int main(void) {
+    int k = 3;
+    int result = SQUARE(k + 1);
+    printf("%d\n", result);
+    return 0;
+}  
+What is printed?
+
+A. 4
+B. 7
+C. 16
+D. 10
+
+Ans: B
+
+Q4. Differentiate between a macro constant (#define PI 3.14) and a const variable (const double PI = 3.14;) 
+in C, focusing on type checking and memory.
+
+Q5. Consider:
+
+#include <stdio.h>
+
+int main(void) {
+    char ch;
+    int n;
+    scanf("%d", &n);   // User enters: 10<space><enter>
+    scanf("%c", &ch);  // No additional input
+    printf("n=%d, ch='%c'\n", n, ch);
+    return 0;
+}Assuming the user types 10 followed by Enter and provides no further input, what is the most likely behavior?
+
+A. n=10, ch=' ' (space)
+B. n=10, ch='\n' (newline)
+C. n=10, ch= (some garbage value)
+D. The second scanf blocks waiting for more input
+
+Ans: B
+
+Q6. Explain the difference between if (x = 5) and if (x == 5) in C, and why one is a common source of bugs.
+
+Q7. What is the output?
+#include <stdio.h>
+
+int main(void) {
+    int i = 0;
+    while (i++ < 3)
+        printf("%d ", i);
+    return 0;
+}
+A. 0 1 2
+B. 1 2 3
+C. 1 2 3 4
+D. 0 1 2 3
+
+Ans: B
+
+Q8. You need to read integers until the user enters 0, but you must process at least one input 
+even if the first value is 0. Which loop structure is most appropriate?
+
+A. for loop
+B. while loop
+C. do-while loop
+D. Infinite while(1) with break only
+
+Ans: B

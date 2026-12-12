@@ -1,0 +1,25 @@
+Start up code:
+--------------
+Start up code is required in firmware not in linux based system
+
+=> Start of code is essential, often in assembly based, That run 
+   immediately after the micro controller power ON or reset.
+
+Functionality of Start up code:
+-------------------------------
+1. Define the vector table
+2. Set up the stack and heap regions
+3. Initialize data sections (.data and .bss)
+4. Optionally run system intialisation code (System Init()).
+5. Cal main().
+
+Power ON or  Reset -> Start up code (Reset Handler) -> 
+						stack pointer intialisation ->
+						vector table initialisation ->
+						Data segment initialisation ->
+						bss section initialisation ->
+						Clock config and debug setting ->
+						
+						main()
+   
+   
