@@ -1,0 +1,49 @@
+/home/pmallikarjun/c/cmd
+docker0: flags=4099<UP,BROADCAST,MULTICAST>  mtu 1500
+        inet 172.17.0.1  netmask 255.255.0.0  broadcast 172.17.255.255
+        ether 32:98:dd:f7:d5:2e  txqueuelen 0  (Ethernet)
+        RX packets 0  bytes 0 (0.0 B)
+        RX errors 0  dropped 0  overruns 0  frame 0
+        TX packets 0  bytes 0 (0.0 B)
+        TX errors 0  dropped 6603 overruns 0  carrier 0  collisions 0
+
+enp43s0: flags=4099<UP,BROADCAST,MULTICAST>  mtu 1500
+        ether 74:d4:dd:22:ed:aa  txqueuelen 1000  (Ethernet)
+        RX packets 0  bytes 0 (0.0 B)
+        RX errors 0  dropped 0  overruns 0  frame 0
+        TX packets 0  bytes 0 (0.0 B)
+        TX errors 0  dropped 0 overruns 0  carrier 0  collisions 0
+
+lo: flags=73<UP,LOOPBACK,RUNNING>  mtu 65536
+        inet 127.0.0.1  netmask 255.0.0.0
+        inet6 ::1  prefixlen 128  scopeid 0x10<host>
+        loop  txqueuelen 1000  (Local Loopback)
+        RX packets 149500  bytes 19474181 (19.4 MB)
+        RX errors 0  dropped 0  overruns 0  frame 0
+        TX packets 149500  bytes 19474181 (19.4 MB)
+        TX errors 0  dropped 0 overruns 0  carrier 0  collisions 0
+
+mpqemubr0: flags=4099<UP,BROADCAST,MULTICAST>  mtu 1500
+        inet 10.114.230.1  netmask 255.255.255.0  broadcast 10.114.230.255
+        ether 52:54:00:f9:8d:ab  txqueuelen 1000  (Ethernet)
+        RX packets 0  bytes 0 (0.0 B)
+        RX errors 0  dropped 0  overruns 0  frame 0
+        TX packets 0  bytes 0 (0.0 B)
+        TX errors 0  dropped 6613 overruns 0  carrier 0  collisions 0
+
+wlp0s20f3: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 1500
+        inet 192.168.10.76  netmask 255.255.255.0  broadcast 192.168.10.255
+        inet6 fd14:5d30:5573:7fdd:22c6:82fc:b63e:cc51  prefixlen 64  scopeid 0x0<global>
+        inet6 fe80::c622:80d0:b250:9a4d  prefixlen 64  scopeid 0x20<link>
+        inet6 fd14:5d30:5573:7fdd:e205:552d:4381:39b7  prefixlen 64  scopeid 0x0<global>
+        ether e0:2e:0b:86:c0:9f  txqueuelen 1000  (Ethernet)
+        RX packets 4733944  bytes 5091759939 (5.0 GB)
+        RX errors 0  dropped 656  overruns 0  frame 0
+        TX packets 1600016  bytes 1164081505 (1.1 GB)
+        TX errors 0  dropped 121 overruns 0  carrier 0  collisions 0
+
+a.out
+env.sh
+pwd.c
+test.txt
+/home/pmallikarjun/c

@@ -1,0 +1,42 @@
+
+git commands
+
+================================================
+how to add git host pc to git repo
+
+step-1: generate ssh key in local pc using following commands
+
+>	ssh-keygen
+	
+	"while this command execution asking some questions simply give enter for all questions"
+	
+step-2: copy the generated ssh key to the github account
+	
+>	cat ~/.ssh/id_rsa.pub   //by using this command display the ssh key on terminal
+							//copy the ssh key and add ssh key in github.by adding this 
+							//you can clone and push from github is enabled 
+	
+===============================================
+add git credential for the host pc(currently using laptop(our laptop))
+
+> git config --global name.user "<user name as per github account>"
+> git config --global mail.user "<user mail as per github account>"
+
+following commands are general git commits and push
+
+> git status
+> git add <file/file path>
+> git status
+> git commit -m "<give the git commit comment>"
+> git push
+
+> git clone <git ssh path for source code>  // take the git repo into our local pc
+> git branch   								// shows the which branch currently we working on
+> git checkout <branch_name>  				// jump the one branch to another branch
+> git init									// create new git repo in host pc(local pc)
+> git checkout -b <branch name>  			// This command creates a new branch and also switches to it.
+> git config --list							// check the git config details
+following commands are sequence(one after other)
+> git restore --staged <file name>			// remove file from git staged stage and our changes are keep it as it is in local machine(host pc)
+> git restore <file name>					// remove the file from staged stage and our local changes are reverted
+

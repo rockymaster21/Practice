@@ -1,0 +1,1860 @@
+//hello world program
+#include <iostream>
+using namespace std;
+
+int main(){
+		count << "Hello World!";
+		return 0;
+	}
+/*What is C++?
+C++ is a cross-platform language that can be used to create high-performance applications.
+
+C++ was developed by Bjarne Stroustrup, as an extension to the C language.
+
+C++ gives programmers a high level of control over system resources and memory.
+
+The language was updated 4 major times in 2011, 2014, 2017, and 2020 to C++11, C++14, C++17, C++20.*/
+
+/*
+C++ can be found in today's operating systems, Graphical User Interfaces, and embedded systems.
+
+C++ is an object-oriented programming language which gives a clear structure to programs and allows 
+code to be reused, lowering development costs.
+
+C++ is portable and can be used to develop applications that can be adapted to multiple platforms*/
+
+/*
+Omitting Namespace
+You might see some C++ programs that runs without the standard namespace library. The using namespace 
+std line can be omitted and replaced with the std keyword, followed by the :: operator for some objects:
+
+Example*/
+
+#include <iostream>
+
+int main() {
+  std::cout << "Hello World!";
+  return 0;
+}
+//You can add as many 'cout' objects as you want
+//Example
+#include <iostream>
+using namespace std;
+
+int main() {
+  cout << "Hello World!";
+  cout << "I am learning C++";
+  return 0;
+}
+
+New Lines
+To insert a new line, you can use the \n character:
+
+Example
+#include <iostream>
+using namespace std;
+
+int main() {
+  cout << "Hello World! \n";
+  cout << "I am learning C++";
+  return 0;
+}
+Tip: Two \n characters after each other will create a blank line:
+
+Example
+#include <iostream>
+using namespace std;
+
+int main() {
+  cout << "Hello World! \n\n";
+  cout << "I am learning C++";
+  return 0;
+}
+
+Another way to insert a new line, is with the endl manipulator:
+
+Example
+#include <iostream>
+using namespace std;
+
+int main() {
+  cout << "Hello World!" << endl;
+  cout << "I am learning C++";
+  return 0;
+}
+
+\t	Creates a horizontal tab	
+\\	Inserts a backslash character (\)	
+\"	Inserts a double quote character
+
+Single-line Comments
+Single-line comments start with two forward slashes (//).
+
+C++ Multi-line Comments
+Multi-line comments start with /* and ends with */.
+
+C++ Variables :
+Variables are containers for storing data values.
+
+In C++, there are different types of variables (defined with different keywords), for example:
+
+int - stores integers (whole numbers), without decimals, such as 123 or -123
+double - stores floating point numbers, with decimals, such as 19.99 or -19.99
+char - stores single characters, such as 'a' or 'B'. Char values are surrounded by single quotes
+string - stores text, such as "Hello World". String values are surrounded by double quotes
+bool - stores values with two states: true or false
+
+Example
+Create a variable called myNum of type int and assign it the value 15:
+
+int myNum = 15;
+cout << myNum;
+
+declaration :
+int myNum = 5;               // Integer (whole number without decimals)
+double myFloatNum = 5.99;    // Floating point number (with decimals)
+char myLetter = 'D';         // Character
+string myText = "Hello";     // String (text)
+bool myBoolean = true;       // Boolean (true or false)
+
+Display Variables:
+The cout object is used together with the << operator to display variables.
+
+To combine both text and a variable, separate them with the << operator:
+
+Example
+int myAge = 35;
+cout << "I am " << myAge << " years old.";
+
+Declare Many Variables:
+To declare more than one variable of the same type, use a comma-separated list:
+
+Example
+int x = 5, y = 6, z = 50;
+cout << x + y + z;
+
+One Value to Multiple Variables :
+
+You can also assign the same value to multiple variables in one line:
+
+Example
+int x, y, z;
+x = y = z = 50;
+cout << x + y + z;
+
+C++ Identifiers:
+All C++ variables must be identified with unique names.
+
+These unique names are called identifiers.
+Note: It is recommended to use descriptive names in order to create understandable
+ and maintainable code:
+
+Example
+// Good
+int minutesPerHour = 60;
+
+// OK, but not so easy to understand what m actually is
+int m = 60;
+
+The general rules for naming variables are:
+
+Names can contain letters, digits and underscores
+Names must begin with a letter or an underscore (_)
+Names are case sensitive (myVar and myvar are different variables)
+Names cannot contain whitespaces or special characters like !, #, %, etc.
+Reserved words (like C++ keywords, such as int) cannot be used as names
+
+Constants:
+
+When you do not want others (or yourself) to change existing variable values, use the const keyword
+ (this will declare the variable as "constant", which means unchangeable and read-only):
+
+Example
+const int myNum = 15;  // myNum will always be 15
+myNum = 10;  // error: assignment of read-only variable 'myNum'
+
+
+
+cout is pronounced "see-out". Used for output, and uses the insertion operator (<<)
+
+cin is pronounced "see-in". Used for input, and uses the extraction operator (>>)
+
+Example
+int x; 
+cout << "Type a number: "; // Type a number and press enter
+cin >> x; // Get user input from the keyboard
+cout << "Your number is: " << x; // Display the input value
+
+Basic Data Types
+The data type specifies the size and type of information the variable will store:
+
+Data Type	Size	Description
+boolean	1 byte	Stores true or false values
+char	1 byte	Stores a single character/letter/number, or ASCII values
+int	2 or 4 bytes	Stores whole numbers, without decimals
+float	4 bytes	Stores fractional numbers, containing one or more decimals. Sufficient for storing 6-7 decimal digits
+double	8 bytes	Stores fractional numbers, containing one or more decimals. Sufficient for storing 15 decimal digits
+
+Scientific Numbers:
+A floating point number can also be a scientific number with an "e" to indicate the power of 10:
+
+Example
+float f1 = 35e3;
+double d1 = 12E4;
+cout << f1;
+cout << d1;
+
+C++ divides the operators into the following groups:
+
+Arithmetic operators
+Assignment operators
+Comparison operators
+Logical operators
+Bitwise operators
+
+
+Arithmetic Operators
+Arithmetic operators are used to perform common mathematical operations.
+
+Operator	   Name	            Description	                    Example
++	         Addition	      Adds together two values	         x + y	
+-	        Subtraction	      Subtracts one value from another	 x - y	
+*	       Multiplication	  Multiplies two values	             x * y	
+/	         Division	      Divides one value by another	     x / y	
+%	         Modulus	      Returns the division remainder	 x % y	
+++	        Increment	  Increases the value of a variable by 1   ++x	
+--	        Decrement	  Decreases the value of a variable by 1   --x
+
+A list of all assignment operators:
+
+Operator	Example	    Same As	
+=	         x = 5	    x = 5	
++=	         x += 3     x = x + 3	
+-=	         x -= 3 	x = x - 3	
+*=	         x *= 3	    x = x * 3	
+/=	         x /= 3	    x = x / 3	
+%=	         x %= 3	    x = x % 3	
+&=	         x &= 3	    x = x & 3	
+|=	         x |= 3	    x = x | 3	
+^=	         x ^= 3	    x = x ^ 3	
+>>=	        x >>= 3 	x = x >> 3	
+<<=	        x <<= 3 	x = x << 3
+
+A list of all comparison operators:
+
+Operator	Name	                   Example	
+==      	Equal to	               x == y	
+!=	        Not equal	               x != y	
+>	        Greater than	           x > y	
+<	        Less than	               x < y	
+>=	        Greater than or equal to   x >= y	
+<=	        Less than or equal to	   x <= y
+
+Logical Operators :
+
+As with comparison operators, you can also test for true (1) or false (0) values with logical operators.
+
+Logical operators are used to determine the logic between variables or values:
+
+Operator	Name	              Description	                                 Example	
+&& 	       Logical and	Returns true if both statements are true	            x < 5 &&  x < 10	
+|| 	       Logical or	Returns true if one of the statements is true	        x < 5 || x < 4	
+!	       Logical not	Reverse the result, returns false if the result is true	!(x < 5 && x)
+
+strings :
+
+A string variable contains a collection of characters surrounded by double quotes:
+
+Example
+Create a variable of type string and assign it a value:
+
+string greeting = "Hello";
+To use strings, you must include an additional header file in the source code, the <string> library:
+
+Example
+// Include the string library
+#include <string>
+
+// Create a string variable
+string greeting = "Hello";
+
+String Concatenation:
+
+The + operator can be used between strings to add them together to make a new string. This is called concatenation:
+
+Example
+string firstName = "John ";
+string lastName = "Doe";
+string fullName = firstName + lastName;
+cout << fullName;
+
+Example
+string firstName = "John";
+string lastName = "Doe";
+string fullName = firstName + " " + lastName;
+cout << fullName;
+
+Append:
+
+A string in C++ is actually an object, which contain functions that can perform certain operations on strings.
+ For example, you can also concatenate strings with the append() function:
+
+Example
+string firstName = "John ";
+string lastName = "Doe";
+string fullName = firstName.append(lastName);
+cout << fullName;
+
+String Length :
+
+To get the length of a string, use the length() function:
+
+Example
+string txt = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+cout << "The length of the txt string is: " << txt.length();
+
+Tip: You might see some C++ programs that use the size() function to get the length of a string. 
+This is just an alias of length(). It is completely up to you if you want to use length() or size():
+
+Example
+string txt = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+cout << "The length of the txt string is: " << txt.size();
+
+Access Strings :
+
+You can access the characters in a string by referring to its index number inside square brackets [].
+
+This example prints the first character in myString:
+
+Example
+string myString = "Hello";
+cout << myString[0];
+// Outputs H
+
+This example prints the second character in myString:
+
+Example
+string myString = "Hello";
+cout << myString[1];
+// Outputs e
+
+Change String Characters
+To change the value of a specific character in a string, refer to the index number, and use single quotes:
+
+Example
+string myString = "Hello";
+myString[0] = 'J';
+cout << myString;
+// Outputs Jello instead of Hello
+
+The backslash (\) escape character turns special characters into string characters:
+
+Escape character	Result	      Description
+		\'            '	          Single quote
+		\"            "	          Double quote
+		\\            \	          Backslash
+
+
+However, cin considers a space (whitespace, tabs, etc) as a terminating character, 
+which means that it can only store a single word (even if you type many words):
+
+Example
+string fullName;
+cout << "Type your full name: ";
+cin >> fullName;
+cout << "Your name is: " << fullName;
+
+// Type your full name: John Doe
+// Your name is: John
+
+That's why, when working with strings, we often use the getline() function to read a line of text.
+It takes cin as the first parameter, and the string variable as second:
+
+Example
+string fullName;
+cout << "Type your full name: ";
+getline (cin, fullName);
+cout << "Your name is: " << fullName;
+
+// Type your full name: John Doe
+// Your name is: John Doe
+
+if else usage :
+
+Syntax
+if (condition) {
+  // block of code to be executed if the condition is true
+} else {
+  // block of code to be executed if the condition is false
+}
+
+
+Syntax
+if (condition1) {
+  // block of code to be executed if condition1 is true
+} else if (condition2) {
+  // block of code to be executed if the condition1 is false and condition2 is true
+} else {
+  // block of code to be executed if the condition1 is false and condition2 is false
+}
+
+short if else(ternory operator):
+Syntax
+variable = (condition) ? expressionTrue : expressionFalse;
+
+Example
+int time = 20;
+string result = (time < 18) ? "Good day." : "Good evening.";
+cout << result;
+
+Example 
+
+#include <iostream>
+#include <string>
+
+using namespace std;
+
+#define MACRO(a,b) ((a > b)? "Mallikharjun":"Arjun");
+
+int main(){
+    int a=15,b=10;
+      cout << "Macro is :" << MACRO(a,b) ;
+}
+
+C++ Switch Statements
+Use the switch statement to select one of many code blocks to be executed.
+
+Syntax
+switch(expression) {
+  case x:
+    // code block
+    break;
+  case y:
+    // code block
+    break;
+  default:
+    // code block
+}
+
+This is how it works:
+
+The switch expression is evaluated once
+The value of the expression is compared with the values of each case
+If there is a match, the associated block of code is executed
+The break and default keywords are optional, and will be described later in this chapter
+
+The default Keyword
+The default keyword specifies some code to run if there is no case match:
+
+loops :
+
+C++ While Loop
+The while loop loops through a block of code as long as a specified condition is true:
+
+Syntax
+while (condition) {
+  // code block to be executed
+}
+
+Example
+int i = 0;
+while (i < 5) {
+  cout << i << "\n";
+  i++;
+}
+
+The Do/While Loop
+The do/while loop is a variant of the while loop. This loop will execute the code block once, before checking if the condition is true, then it will repeat the loop as long as the condition is true.
+
+Syntax
+do {
+  // code block to be executed
+}
+while (condition);
+
+int i = 0;
+do {
+  cout << i << "\n";
+  i++;
+}
+while (i < 5);
+
+
+C++ For Loop
+When you know exactly how many times you want to loop through a block of code, use the for loop instead of a while loop:
+
+Syntax
+for (statement 1; statement 2; statement 3) {
+  // code block to be executed
+}
+Statement 1 is executed (one time) before the execution of the code block.
+
+Statement 2 defines the condition for executing the code block.
+
+Statement 3 is executed (every time) after the code block has been executed.
+
+Example
+for (int i = 0; i < 5; i++) {
+  cout << i << "\n";
+}
+
+The foreach Loop
+There is also a "for-each loop" (introduced in C++ version 11 (2011), which is used exclusively to loop through elements in an array (or other data sets):
+
+Syntax
+for (type variableName : arrayName) {
+  // code block to be executed
+}
+
+The following example outputs all elements in an array, using a "for-each loop":
+
+Example
+int myNumbers[5] = {10, 20, 30, 40, 50};
+for (int i : myNumbers) {
+  cout << i << "\n";
+}
+Example
+char myNumbers[5] = {'A','r','j','u','n'};
+for (char i : myNumbers) {
+  cout << i << "\n";
+}
+
+
+C++ Arrays
+Arrays are used to store multiple values in a single variable, instead of declaring separate variables for each value.
+
+string cars[4];
+
+string cars[4] = {"Volvo", "BMW", "Ford", "Mazda"};
+
+To create an array of three integers, you could write:
+
+int myNum[3] = {10, 20, 30};
+
+Access the Elements of an Array
+You access an array element by referring to the index number inside square brackets [].
+
+This statement accesses the value of the first element in cars:
+
+Example
+string cars[4] = {"Volvo", "BMW", "Ford", "Mazda"};
+cout << cars[0];
+// Outputs Volvo
+
+Change an Array Element
+To change the value of a specific element, refer to the index number:
+
+cars[0] = "Opel";
+
+Example
+string cars[4] = {"Volvo", "BMW", "Ford", "Mazda"};
+cars[0] = "Opel";
+cout << cars[0];
+// Now outputs Opel instead of Volvo
+
+Loop Through an Array
+You can loop through the array elements with the for loop.
+
+The following example outputs all elements in the cars array:
+
+Example
+string cars[5] = {"Volvo", "BMW", "Ford", "Mazda", "Tesla"};
+for (int i = 0; i < 5; i++) {
+  cout << cars[i] << "\n";
+}
+This example outputs the index of each element together with its value:
+
+Example
+string cars[5] = {"Volvo", "BMW", "Ford", "Mazda", "Tesla"};
+for (int i = 0; i < 5; i++) {
+  cout << i << " = " << cars[i] << "\n";
+}
+
+Example
+int myNumbers[5] = {10, 20, 30, 40, 50};
+for (int i = 0; i < 5; i++) {
+  cout << myNumbers[i] << "\n";
+}
+
+The foreach Loop
+There is also a "for-each loop" (introduced in C++ version 11 (2011), which is used exclusively to loop through elements in an array:
+
+Syntax
+for (type variableName : arrayName) {
+  // code block to be executed
+}
+The following example outputs all elements in an array, using a "for-each loop":
+
+Example
+int myNumbers[5] = {10, 20, 30, 40, 50};
+for (int i : myNumbers) {
+  cout << i << "\n";
+}
+
+Get the Size of an Array
+To get the size of an array, you can use the sizeof() operator:
+
+Example
+int myNumbers[5] = {10, 20, 30, 40, 50};
+cout << sizeof(myNumbers);
+
+output : 20
+
+It is because the sizeof() operator returns the size of a type in bytes.
+
+You learned from the Data Types chapter that an int type is usually 4 bytes, so from the example above, 4 x 5 (4 bytes x 5 elements) = 20 bytes.
+
+To find out how many elements an array has, you have to divide the size of the array by the size of the data type it contains:
+
+Example
+int myNumbers[5] = {10, 20, 30, 40, 50};
+int getArrayLength = sizeof(myNumbers) / sizeof(int); // array elements = sizeof(<arrayname>)/sizeof(<datatype of  array>)
+cout << getArrayLength;
+
+Instead of writing:
+
+int myNumbers[5] = {10, 20, 30, 40, 50};
+for (int i = 0; i < 5; i++) {
+  cout << myNumbers[i] << "\n";
+}
+It is better to write:
+
+Example
+int myNumbers[5] = {10, 20, 30, 40, 50};
+for (int i = 0; i < sizeof(myNumbers) / sizeof(int); i++) {
+  cout << myNumbers[i] << "\n";
+}
+
+Note that, in C++ version 11 (2011), you can also use the "for-each" loop:
+
+Example
+int myNumbers[5] = {10, 20, 30, 40, 50};
+for (int i : myNumbers) {
+  cout << i << "\n";
+}
+Why Multi-Dimensional Arrays?
+Multi-dimensional arrays are great at representing grids. This example shows a practical use for them.
+
+ 
+C++ Structures
+Structures (also called structs) are a way to group several related variables into one place.
+Each variable in the structure is known as a member of the structure.
+
+Unlike an array, a structure can contain many different data types (int, string, bool, etc.).
+
+Create a Structure
+To create a structure, use the struct keyword and declare each of its members inside curly braces.
+
+After the declaration, specify the name of the structure variable (myStructure in the example below):
+
+struct {             // Structure declaration
+  int myNum;         // Member (int variable)
+  string myString;   // Member (string variable)
+} myStructure;       // Structure variable
+Access Structure Members
+To access members of a structure, use the dot syntax (.):
+
+Example
+Assign data to members of a structure and print it:
+
+// Create a structure variable called myStructure
+struct {
+  int myNum;
+  string myString;
+} myStructure;
+
+// Assign values to members of myStructure
+myStructure.myNum = 1;
+myStructure.myString = "Hello World!";
+
+// Print members of myStructure
+cout << myStructure.myNum << "\n";
+cout << myStructure.myString << "\n";
+
+
+Named Structures
+By giving a name to the structure, you can treat it as a data type. 
+This means that you can create variables with this structure anywhere in the program at any time.
+
+To create a named structure, put the name of the structure right after the struct keyword:
+
+struct myDataType { // This structure is named "myDataType"
+  int myNum;
+  string myString;
+};
+To declare a variable that uses the structure, use the name of the structure as the data type of the variable:
+
+myDataType myVar;
+Example
+Use one structure to represent two cars:
+
+// Declare a structure named "car"
+struct car {
+  string brand;
+  string model;
+  int year;
+};
+
+int main() {
+  // Create a car structure and store it in myCar1;
+  car myCar1;
+  myCar1.brand = "BMW";
+  myCar1.model = "X5";
+  myCar1.year = 1999;
+
+  // Create another car structure and store it in myCar2;
+  car myCar2;
+  myCar2.brand = "Ford";
+  myCar2.model = "Mustang";
+  myCar2.year = 1969;
+ 
+  // Print the structure members
+  cout << myCar1.brand << " " << myCar1.model << " " << myCar1.year << "\n";
+  cout << myCar2.brand << " " << myCar2.model << " " << myCar2.year << "\n";
+ 
+  return 0;
+}
+
+Creating References
+A reference variable is a "reference" to an existing variable, and it is created with the & operator:
+
+string food = "Pizza";  // food variable
+string &meal = food;    // reference to food
+
+Now, we can use either the variable name food or the reference name meal to refer to the food variable:
+
+Example
+string food = "Pizza";
+string &meal = food;
+
+cout << food << "\n";  // Outputs Pizza
+cout << meal << "\n";  // Outputs Pizza
+
+Memory Address
+In the example from the previous page, the & operator was used to create a reference variable. 
+But it can also be used to get the memory address of a variable; which is the location of where the variable is stored on the computer.
+
+When a variable is created in C++, a memory address is assigned to the variable. And when we assign a value to the variable, 
+it is stored in this memory address.
+
+To access it, use the & operator, and the result will represent where the variable is stored:
+
+Example
+string food = "Pizza";
+
+cout << &food; // Outputs 0x6dfed4
+Note: The memory address is in hexadecimal form (0x..). Note that you may not get the same result in your program.
+
+why is it useful to know the memory address?
+References and Pointers (which you will learn about in the next chapter) are important in C++, 
+because they give you the ability to manipulate the data in the computer's memory - which can reduce the code and improve the performance.
+
+These two features are one of the things that make C++ stand out from other programming languages, like Python and Java.
+Creating Pointers
+You learned from the previous chapter, that we can get the memory address of a variable by using the & operator:
+
+Example
+string food = "Pizza"; // A food variable of type string
+
+cout << food;  // Outputs the value of food (Pizza)
+cout << &food; // Outputs the memory address of food (0x6dfed4)
+
+A pointer however, is a variable that stores the memory address as its value.
+
+A pointer variable points to a data type (like int or string) of the same type, and is created with the * operator.
+The address of the variable you're working with is assigned to the pointer:
+
+Example
+string food = "Pizza";  // A food variable of type string
+string* ptr = &food;    // A pointer variable, with the name ptr, that stores the address of food
+
+// Output the value of food (Pizza)
+cout << food << "\n";
+
+// Output the memory address of food (0x6dfed4)
+cout << &food << "\n";
+
+// Output the memory address of food with the pointer (0x6dfed4)
+cout << ptr << "\n";
+
+Example explained
+Create a pointer variable with the name ptr, that points to a string variable,
+by using the asterisk sign * (string* ptr). Note that the type of the pointer 
+has to match the type of the variable you're working with.
+
+Use the & operator to store the memory address of the variable called food, and assign it to the pointer.
+
+Now, ptr holds the value of food's memory address.
+
+Tip: There are three ways to declare pointer variables, but the first way is preferred:
+
+string* mystring; // Preferred
+string *mystring;
+string * mystring;
+
+Get Memory Address and Value
+In the example from the previous page, we used the pointer variable 
+to get the memory address of a variable (used together with the & reference operator). 
+However, you can also use the pointer to get the value of the variable, by using the * operator (the dereference operator):
+
+Example
+string food = "Pizza";  // Variable declaration
+string* ptr = &food;    // Pointer declaration
+
+// Reference: Output the memory address of food with the pointer (0x6dfed4)
+cout << ptr << "\n";
+
+// Dereference: Output the value of food with the pointer (Pizza)
+cout << *ptr << "\n";
+Note that the * sign can be confusing here, as it does two different things in our code:
+
+When used in declaration (string* ptr), it creates a pointer variable.
+When not used in declaration, it act as a dereference operator.
+
+Modify the Pointer Value
+You can also change the pointer's value. But note that this will also change the value of the original variable:
+
+Example
+string food = "Pizza";
+string* ptr = &food;
+
+// Output the value of food (Pizza)
+cout << food << "\n";
+
+// Output the memory address of food (0x6dfed4)
+cout << &food << "\n";
+
+// Access the memory address of food and output its value (Pizza)
+cout << *ptr << "\n";
+
+// Change the value of the pointer
+*ptr = "Hamburger";
+
+// Output the new value of the pointer (Hamburger)
+cout << *ptr << "\n";
+
+// Output the new value of the food variable (Hamburger)
+cout << food << "\n";
+
+C++ Functions
+A function is a block of code which only runs when it is called.
+
+You can pass data, known as parameters, into a function.
+
+Functions are used to perform certain actions, and they are important for reusing code: Define the code once, and use it many times.
+
+Create a Function
+C++ provides some pre-defined functions, such as main(), which is used to execute code. 
+But you can also create your own functions to perform certain actions.
+
+To create (often referred to as declare) a function, specify the name of the function, followed by parentheses ():
+
+Syntax
+void myFunction() {
+  // code to be executed
+}
+Example Explained
+myFunction() is the name of the function
+void means that the function does not have a return value. You will learn more about return values later in the next chapter
+inside the function (the body), add code that defines what the function should do
+
+Call a Function :
+Declared functions are not executed immediately. They are "saved for later use", and will be executed later, when they are called.
+To call a function, write the function's name followed by two parentheses () and a semicolon ;
+In the following example, myFunction() is used to print a text (the action), when it is called:
+
+Example
+Inside main, call myFunction():
+
+// Create a function
+void myFunction() {
+  cout << "I just got executed!";
+}
+
+int main() {
+  myFunction(); // call the function
+  return 0;
+}
+
+// Outputs "I just got executed!"
+A function can be called multiple times:
+
+Example
+void myFunction() {
+  cout << "I just got executed!\n";
+}
+
+int main() {
+  myFunction();
+  myFunction();
+  myFunction();
+  return 0;
+}
+
+// I just got executed!
+// I just got executed!
+// I just got executed!
+
+
+Function Declaration and Definition
+A C++ function consist of two parts:
+
+Declaration: the return type, the name of the function, and parameters (if any)
+Definition: the body of the function (code to be executed)
+void myFunction() { // declaration
+  // the body of the function (definition)
+}
+Note: If a user-defined function, such as myFunction() is declared after the main() function, an error will occur:
+
+Example
+int main() {
+  myFunction();
+  return 0;
+}
+
+void myFunction() {
+  cout << "I just got executed!";
+}
+
+// Error
+However, it is possible to separate the declaration and the definition of the function - for code optimization.
+
+You will often see C++ programs that have function declaration above main(), and function definition below main(). 
+This will make the code better organized and easier to read:
+
+Example
+// Function declaration
+void myFunction();
+
+// The main method
+int main() {
+  myFunction();  // call the function
+  return 0;
+}
+
+// Function definition
+void myFunction() {
+  cout << "I just got executed!";
+}
+
+Parameters and Arguments
+Information can be passed to functions as a parameter. Parameters act as variables inside the function.
+Parameters are specified after the function name, inside the parentheses. You can add as many parameters as you want,
+just separate them with a comma:
+
+Syntax
+void functionName(parameter1, parameter2, parameter3) {
+  // code to be executed
+}
+The following example has a function that takes a string called fname as parameter. 
+When the function is called, we pass along a first name, which is used inside the function to print the full name:
+
+Example
+void myFunction(string fname) {
+  cout << fname << " Refsnes\n";
+}
+
+int main() {
+  myFunction("Liam");
+  myFunction("Jenny");
+  myFunction("Anja");
+  return 0;
+}
+
+// Liam Refsnes
+// Jenny Refsnes
+// Anja Refsnes
+When a parameter is passed to the function, it is called an argument. 
+So, from the example above: fname is a parameter, while Liam, Jenny and Anja are arguments.
+
+Default Parameter Value
+You can also use a default parameter value, by using the equals sign (=).
+If we call the function without an argument, it uses the default value ("Norway"):
+
+Example
+void myFunction(string country = "Norway") {
+  cout << country << "\n";
+}
+
+int main() {
+  myFunction("Sweden");
+  myFunction("India");
+  myFunction();
+  myFunction("USA");
+  return 0;
+}
+
+// Sweden
+// India
+// Norway
+// USA
+A parameter with a default value, is often known as an "optional parameter". 
+From the example above, country is an optional parameter and "Norway" is the default value.
+
+Multiple Parameters
+Inside the function, you can add as many parameters as you want:
+
+Example
+void myFunction(string fname, int age) {
+  cout << fname << " Refsnes. " << age << " years old. \n";
+}
+
+int main() {
+  myFunction("Liam", 3);
+  myFunction("Jenny", 14);
+  myFunction("Anja", 30);
+  return 0;
+}
+
+// Liam Refsnes. 3 years old.
+// Jenny Refsnes. 14 years old.
+// Anja Refsnes. 30 years old.
+Note that when you are working with multiple parameters, the function call
+must have the same number of arguments as there are parameters, and the arguments must be passed in the same order.
+
+Return Values
+The void keyword, used in the previous examples, indicates that the function should not return a value.
+If you want the function to return a value, you can use a data type (such as int, string, etc.) 
+instead of void, and use the return keyword inside the function:
+
+Example
+int myFunction(int x) {
+  return 5 + x;
+}
+
+int main() {
+  cout << myFunction(3);
+  return 0;
+}
+
+// Outputs 8 (5 + 3)
+This example returns the sum of a function with two parameters:
+
+Example
+int myFunction(int x, int y) {
+  return x + y;
+}
+
+int main() {
+  cout << myFunction(5, 3);
+  return 0;
+}
+
+// Outputs 8 (5 + 3)
+You can also store the result in a variable:
+
+Example
+int myFunction(int x, int y) {
+  return x + y;
+}
+
+int main() {
+  int z = myFunction(5, 3);
+  cout << z;
+  return 0;
+}
+// Outputs 8 (5 + 3)
+
+Pass By Reference
+In the examples from the previous page, we used normal variables when we passed parameters to a function. 
+You can also pass a reference to the function. This can be useful when you need to change the value of the arguments:
+
+Example
+void swapNums(int &x, int &y) {
+  int z = x;
+  x = y;
+  y = z;
+}
+
+int main() {
+  int firstNum = 10;
+  int secondNum = 20;
+
+  cout << "Before swap: " << "\n";
+  cout << firstNum << secondNum << "\n";
+
+  // Call the function, which will change the values of firstNum and secondNum
+  swapNums(firstNum, secondNum);
+
+  cout << "After swap: " << "\n";
+  cout << firstNum << secondNum << "\n";
+
+  return 0;
+}
+
+Pass Arrays as Function Parameters
+You can also pass arrays to a function:
+
+Example
+void myFunction(int myNumbers[5]) {
+  for (int i = 0; i < 5; i++) {
+    cout << myNumbers[i] << "\n";
+  }
+}
+
+int main() {
+  int myNumbers[5] = {10, 20, 30, 40, 50};
+  myFunction(myNumbers);
+  return 0;
+}
+Example Explained
+The function (myFunction) takes an array as its parameter (int myNumbers[5]), and loops through the array elements with the for loop.
+
+When the function is called inside main(), we pass along the myNumbers array, which outputs the array elements.
+
+Note that when you call the function, you only need to use the name of the array when passing it as an argument myFunction(myNumbers). 
+However, the full declaration of the array is needed in the function parameter (int myNumbers[5]).
+
+########################################################################
+
+C++ What is OOP?
+
+########################################################################
+OOP stands for Object-Oriented Programming.
+
+Procedural programming is about writing procedures or functions that perform operations on the data, 
+while object-oriented programming is about creating objects that contain both data and functions.
+
+Object-oriented programming has several advantages over procedural programming:
+
+OOP is faster and easier to execute
+OOP provides a clear structure for the programs
+OOP helps to keep the C++ code DRY "Don't Repeat Yourself", and makes the code easier to maintain, modify and debug
+OOP makes it possible to create full reusable applications with less code and shorter development time
+Tip: The "Don't Repeat Yourself" (DRY) principle is about reducing the repetition of code. 
+You should extract out the codes that are common for the application, and place them 
+at a single place and reuse them instead of repeating it.
+
+C++ What are Classes and Objects?
+Classes and objects are the two main aspects of object-oriented programming.
+
+Look at the following illustration to see the difference between class and objects:
+
+class
+Fruit
+
+objects
+Apple
+
+Banana
+
+Mango
+
+Another example:
+
+class
+Car
+
+objects
+Volvo
+
+Audi
+
+Toyota
+
+So, a class is a template for objects, and an object is an instance of a class.
+
+When the individual objects are created, they inherit all the variables and functions from the class.
+
+C++ Classes/Objects
+C++ is an object-oriented programming language.
+
+Everything in C++ is associated with classes and objects, along with its attributes and methods.
+ For example: in real life, a car is an object. The car has attributes, such as weight and color,
+ and methods, such as drive and brake.
+
+Attributes and methods are basically variables and functions that belongs to the class. 
+These are often referred to as "class members".
+
+A class is a user-defined data type that we can use in our program, and it works
+ as an object constructor, or a "blueprint" for creating objects.
+
+Create a Class
+To create a class, use the class keyword:
+
+Example
+Create a class called "MyClass":
+
+class MyClass {       // The class
+  public:             // Access specifier
+    int myNum;        // Attribute (int variable)
+    string myString;  // Attribute (string variable)
+};
+Example explained
+The class keyword is used to create a class called MyClass.
+The public keyword is an access specifier, which specifies that members (attributes and methods) 
+of the class are accessible from outside the class. You will learn more about access specifiers later.
+Inside the class, there is an integer variable myNum and a string variable myString. 
+When variables are declared within a class, they are called attributes.
+At last, end the class definition with a semicolon ;.
+
+Create an Object
+In C++, an object is created from a class. We have already created the class named MyClass,
+so now we can use this to create objects.
+
+To create an object of MyClass, specify the class name, followed by the object name.
+
+To access the class attributes (myNum and myString), use the dot syntax (.) on the object:
+
+Example
+Create an object called "myObj" and access the attributes:
+
+class MyClass {       // The class
+  public:             // Access specifier
+    int myNum;        // Attribute (int variable)
+    string myString;  // Attribute (string variable)
+};
+
+int main() {
+  MyClass myObj;  // Create an object of MyClass
+
+  // Access attributes and set values
+  myObj.myNum = 15; 
+  myObj.myString = "Some text";
+
+  // Print attribute values
+  cout << myObj.myNum << "\n";
+  cout << myObj.myString;
+  return 0;
+}
+
+Multiple Objects
+You can create multiple objects of one class:
+
+Example
+// Create a Car class with some attributes
+class Car {
+  public:
+    string brand;   
+    string model;
+    int year;
+};
+
+int main() {
+  // Create an object of Car
+  Car carObj1;
+  carObj1.brand = "BMW";
+  carObj1.model = "X5";
+  carObj1.year = 1999;
+
+  // Create another object of Car
+  Car carObj2;
+  carObj2.brand = "Ford";
+  carObj2.model = "Mustang";
+  carObj2.year = 1969;
+
+  // Print attribute values
+  cout << carObj1.brand << " " << carObj1.model << " " << carObj1.year << "\n";
+  cout << carObj2.brand << " " << carObj2.model << " " << carObj2.year << "\n";
+  return 0;
+}
+
+Class Methods
+Methods are functions that belongs to the class.
+
+There are two ways to define functions that belongs to a class:
+
+Inside class definition
+Outside class definition
+In the following example, we define a function inside the class, and we name it "myMethod".
+
+Note: You access methods just like you access attributes; by creating an object of the class and using the dot syntax (.):
+
+Inside Example
+class MyClass {        // The class
+  public:              // Access specifier
+    void myMethod() {  // Method/function defined inside the class
+      cout << "Hello World!";
+    }
+};
+
+int main() {
+  MyClass myObj;     // Create an object of MyClass
+  myObj.myMethod();  // Call the method
+  return 0;
+}
+
+To define a function outside the class definition, you have to declare it inside the class and
+ then define it outside of the class. This is done by specifiying the name of the class, 
+ followed the scope resolution :: operator, followed by the name of the function:
+
+Outside Example
+class MyClass {        // The class
+  public:              // Access specifier
+    void myMethod();   // Method/function declaration
+};
+
+// Method/function definition outside the class
+void MyClass::myMethod() {
+  cout << "Hello World!";
+}
+
+int main() {
+  MyClass myObj;     // Create an object of MyClass
+  myObj.myMethod();  // Call the method
+  return 0;
+}
+
+Parameters
+You can also add parameters:
+
+ Example
+#include <iostream>
+using namespace std;
+
+class Car {
+  public:
+    int speed(int maxSpeed);
+};
+
+int Car::speed(int maxSpeed) {
+  return maxSpeed;
+}
+
+int main() {
+  Car myObj; // Create an object of Car
+  cout << myObj.speed(200); // Call the method with an argument
+  return 0;
+}
+
+Constructors :
+A constructor in C++ is a special method that is automatically called when an object of a class is created.
+To create a constructor, use the same name as the class, followed by parentheses ():
+
+Example :
+class MyClass {     // The class
+  public:           // Access specifier
+    MyClass() {     // Constructor
+      cout << "Hello World!";
+    }
+};
+
+int main() {
+  MyClass myObj;    // Create an object of MyClass (this will call the constructor)
+  return 0;
+}
+Note: The constructor has the same name as the class, it is always public, and it does not have any return value.
+
+Constructor Parameters
+Constructors can also take parameters (just like regular functions), 
+which can be useful for setting initial values for attributes.
+
+The following class have brand, model and year attributes, and a constructor with different parameters.
+ Inside the constructor we set the attributes equal to the constructor parameters (brand=x, etc). 
+When we call the constructor (by creating an object of the class), we pass parameters to the constructor, 
+which will set the value of the corresponding attributes to the same:
+
+Example
+class Car {        // The class
+  public:          // Access specifier
+    string brand;  // Attribute
+    string model;  // Attribute
+    int year;      // Attribute
+    Car(string x, string y, int z) { // Constructor with parameters
+      brand = x;
+      model = y;
+      year = z;
+    }
+};
+
+int main() {
+  // Create Car objects and call the constructor with different values
+  Car carObj1("BMW", "X5", 1999);
+  Car carObj2("Ford", "Mustang", 1969);
+
+  // Print values
+  cout << carObj1.brand << " " << carObj1.model << " " << carObj1.year << "\n";
+  cout << carObj2.brand << " " << carObj2.model << " " << carObj2.year << "\n";
+  return 0;
+}
+
+Access Specifiers
+By now, you are quite familiar with the public keyword that appears in all of our class examples:
+
+Example
+class MyClass {  // The class
+  public:        // Access specifier
+    // class members goes here
+};
+The public keyword is an access specifier. Access specifiers define how the members (attributes and methods) of a class can be accessed. In the example above, the members are public - which means that they can be accessed and modified from outside the code.
+
+However, what if we want members to be private and hidden from the outside world?
+
+In C++, there are three access specifiers:
+
+public - members are accessible from outside the class
+private - members cannot be accessed (or viewed) from outside the class
+protected - members cannot be accessed from outside the class, however, they can be accessed in inherited classes. You will learn more about Inheritance later.
+In the following example, we demonstrate the differences between public and private members:
+
+Example
+class MyClass {
+  public:    // Public access specifier
+    int x;   // Public attribute
+  private:   // Private access specifier
+    int y;   // Private attribute
+};
+
+int main() {
+  MyClass myObj;
+  myObj.x = 25;  // Allowed (public)
+  myObj.y = 50;  // Not allowed (private)
+  return 0;
+}
+If you try to access a private member, an error occurs:
+
+error: y is private
+Note: It is possible to access private members of a class using a public method inside the same class. 
+See the next chapter (Encapsulation) on how to do this.
+
+Tip: It is considered good practice to declare your class attributes as private (as often as you can).
+ This will reduce the possibility of yourself (or others) to mess up the code. 
+This is also the main ingredient of the Encapsulation concept,
+ which you will learn more about in the next chapter.
+ 
+Note: By default, all members of a class are private if you don't specify an access specifier:
+
+Example
+class MyClass {
+  int x;   // Private attribute
+  int y;   // Private attribute
+};
+
+Encapsulation
+The meaning of Encapsulation, is to make sure that "sensitive" data is hidden from users. 
+To achieve this, you must declare class variables/attributes as private
+ (cannot be accessed from outside the class). If you want others to read or modify 
+ the value of a private member, you can provide public get and set methods.
+ 
+ Access Private Members
+To access a private attribute, use public "get" and "set" methods:
+
+Example
+#include <iostream>
+using namespace std;
+
+class Employee {
+  private:
+    // Private attribute
+    int salary;
+
+  public:
+    // Setter
+    void setSalary(int s) {
+      salary = s;
+    }
+    // Getter
+    int getSalary() {
+      return salary;
+    }
+};
+
+int main() {
+  Employee myObj;
+  myObj.setSalary(50000);
+  cout << myObj.getSalary();
+  return 0;
+}
+Example explained
+The salary attribute is private, which have restricted access.
+
+The public setSalary() method takes a parameter (s) and assigns it to the salary attribute (salary = s).
+
+The public getSalary() method returns the value of the private salary attribute.
+
+Inside main(), we create an object of the Employee class. 
+Now we can use the setSalary() method to set the value of the private attribute to 50000. 
+Then we call the getSalary() method on the object to return the value.
+
+Why Encapsulation?
+It is considered good practice to declare your class attributes as private 
+(as often as you can). Encapsulation ensures better control of your data, 
+because you (or others) can change one part of the code without affecting other parts
+Increased security of data
+
+Inheritance
+In C++, it is possible to inherit attributes and methods from one class to another. 
+We group the "inheritance concept" into two categories:
+
+derived class (child) - the class that inherits from another class
+base class (parent) - the class being inherited from
+To inherit from a class, use the : symbol.
+
+In the example below, the Car class (child) inherits the attributes and methods from 
+the Vehicle class (parent):
+
+Example
+// Base class
+class Vehicle {
+  public:
+    string brand = "Ford";
+    void honk() {
+      cout << "Tuut, tuut! \n" ;
+    }
+};
+
+// Derived class
+class Car: public Vehicle {
+  public:
+    string model = "Mustang";
+};
+
+int main() {
+  Car myCar;
+  myCar.honk();
+  cout << myCar.brand + " " + myCar.model;
+  return 0;
+}
+Why And When To Use "Inheritance"?
+- It is useful for code reusability: reuse attributes and methods of 
+an existing class when you create a new class.
+
+Multilevel Inheritance
+A class can also be derived from one class, which is already derived from another class.
+
+In the following example, MyGrandChild is derived from class MyChild (which is derived from MyClass).
+
+Example
+// Base class (parent)
+class MyClass {
+  public:
+    void myFunction() {
+      cout << "Some content in parent class." ;
+    }
+};
+
+// Derived class (child)
+class MyChild: public MyClass {
+};
+
+// Derived class (grandchild)
+class MyGrandChild: public MyChild {
+};
+
+int main() {
+  MyGrandChild myObj;
+  myObj.myFunction();
+  return 0;
+}
+
+Multiple Inheritance
+A class can also be derived from more than one base class, using a comma-separated list:
+
+Example
+// Base class
+class MyClass {
+  public:
+    void myFunction() {
+      cout << "Some content in parent class." ;
+    }
+};
+
+// Another base class
+class MyOtherClass {
+  public:
+    void myOtherFunction() {
+      cout << "Some content in another class." ;
+    }
+};
+
+// Derived class
+class MyChildClass: public MyClass, public MyOtherClass {
+};
+
+int main() {
+  MyChildClass myObj;
+  myObj.myFunction();
+  myObj.myOtherFunction();
+  return 0;
+}
+
+Access Specifiers
+You learned from the Access Specifiers chapter that there are three specifiers available in C++.
+Until now, we have only used public (members of a class are accessible from outside the class) 
+and private (members can only be accessed within the class). The third specifier, protected, is 
+similar to private, but it can also be accessed in the inherited class:
+
+Example
+// Base class
+class Employee {
+  protected: // Protected access specifier
+    int salary;
+};
+
+// Derived class
+class Programmer: public Employee {
+  public:
+    int bonus;
+    void setSalary(int s) {
+      salary = s;
+    }
+    int getSalary() {
+      return salary;
+    }
+};
+
+int main() {
+  Programmer myObj;
+  myObj.setSalary(50000);
+  myObj.bonus = 15000;
+  cout << "Salary: " << myObj.getSalary() << "\n";
+  cout << "Bonus: " << myObj.bonus << "\n";
+  return 0;
+}
+
+Access Specifiers
+You learned from the Access Specifiers chapter that there are three specifiers available in C++. 
+Until now, we have only used public (members of a class are accessible from outside the class) 
+and private (members can only be accessed within the class). The third specifier, protected, 
+is similar to private, but it can also be accessed in the inherited class:
+
+Example
+// Base class
+class Employee {
+  protected: // Protected access specifier
+    int salary;
+};
+
+// Derived class
+class Programmer: public Employee {
+  public:
+    int bonus;
+    void setSalary(int s) {
+      salary = s;
+    }
+    int getSalary() {
+      return salary;
+    }
+};
+
+int main() {
+  Programmer myObj;
+  myObj.setSalary(50000);
+  myObj.bonus = 15000;
+  cout << "Salary: " << myObj.getSalary() << "\n";
+  cout << "Bonus: " << myObj.bonus << "\n";
+  return 0;
+}
+
+Polymorphism
+Polymorphism means "many forms", and it occurs when we have many classes that are related to each other by inheritance.
+
+Like we specified in the previous chapter; Inheritance lets us inherit attributes and methods from another class. Polymorphism uses those methods to perform different tasks. This allows us to perform a single action in different ways.
+
+For example, think of a base class called Animal that has a method called animalSound(). Derived classes of Animals could be Pigs, Cats, Dogs, Birds - And they also have their own implementation of an animal sound (the pig oinks, and the cat meows, etc.):
+
+Example
+// Base class
+class Animal {
+  public:
+    void animalSound() {
+      cout << "The animal makes a sound \n";
+    }
+};
+
+// Derived class
+class Pig : public Animal {
+  public:
+    void animalSound() {
+      cout << "The pig says: wee wee \n";
+    }
+};
+
+// Derived class
+class Dog : public Animal {
+  public:
+    void animalSound() {
+      cout << "The dog says: bow wow \n";
+    }
+};
+Remember from the Inheritance chapter that we use the : symbol to inherit from a class.
+
+Now we can create Pig and Dog objects and override the animalSound() method:
+
+Example
+// Base class
+class Animal {
+  public:
+    void animalSound() {
+      cout << "The animal makes a sound \n";
+    }
+};
+
+// Derived class
+class Pig : public Animal {
+  public:
+    void animalSound() {
+      cout << "The pig says: wee wee \n";
+    }
+};
+
+// Derived class
+class Dog : public Animal {
+  public:
+    void animalSound() {
+      cout << "The dog says: bow wow \n";
+    }
+};
+
+int main() {
+  Animal myAnimal;
+  Pig myPig;
+  Dog myDog;
+
+  myAnimal.animalSound();
+  myPig.animalSound();
+  myDog.animalSound();
+  return 0;
+}
+Why And When To Use "Inheritance" and "Polymorphism"?
+- It is useful for code reusability: reuse attributes 
+and methods of an existing class when you create a new class.
+
+C++ Files
+The fstream library allows us to work with files.
+
+To use the fstream library, include both the standard <iostream> AND the <fstream> header file:
+
+Example
+#include <iostream>
+#include <fstream>
+There are three classes included in the fstream library, which are used to create, write or read files:
+
+Class				Description
+ofstream		Creates and writes to files
+ifstream		Reads from files
+fstream			A combination of ofstream and ifstream: creates, reads, and writes to files
+
+Create and Write To a File
+To create a file, use either the ofstream or fstream class, and specify the name of the file.
+
+To write to the file, use the insertion operator (<<).
+
+Example
+#include <iostream>
+#include <fstream>
+using namespace std;
+
+int main() {
+  // Create and open a text file
+  ofstream MyFile("filename.txt");
+
+  // Write to the file
+  MyFile << "Files can be tricky, but it is fun enough!";
+
+  // Close the file
+  MyFile.close();
+}
+Why do we close the file?
+It is considered good practice, and it can clean up unnecessary memory space.
+
+Read a File
+To read from a file, use either the ifstream or fstream class, and the name of the file.
+
+Note that we also use a while loop together with the getline() function 
+(which belongs to the ifstream class) to read the file line by line, 
+and to print the content of the file:
+
+Example
+// Create a text string, which is used to output the text file
+string myText;
+
+// Read from the text file
+ifstream MyReadFile("filename.txt");
+
+// Use a while loop together with the getline() function to read the file line by line
+while (getline (MyReadFile, myText)) {
+  // Output the text from the file
+  cout << myText;
+}
+
+// Close the file
+MyReadFile.close();
+
+C++ Exceptions
+When executing C++ code, different errors can occur: coding errors made by the programmer,
+ errors due to wrong input, or other unforeseeable things.
+
+When an error occurs, C++ will normally stop and generate an error message. 
+The technical term for this is: C++ will throw an exception (throw an error).
+
+C++ try and catch
+Exception handling in C++ consist of three keywords: try, throw and catch:
+
+The try statement allows you to define a block of code to be tested for errors while it is being executed.
+
+The throw keyword throws an exception when a problem is detected, which lets us create a custom error.
+
+The catch statement allows you to define a block of code to be executed, if an error occurs in the try block.
+
+The try and catch keywords come in pairs:
+
+Example
+try {
+  // Block of code to try
+  throw exception; // Throw an exception when a problem arise
+}
+catch () {
+  // Block of code to handle errors
+}
+Consider the following example:
+
+Example
+try {
+  int age = 15;
+  if (age >= 18) {
+    cout << "Access granted - you are old enough.";
+  } else {
+    throw (age);
+  }
+}
+catch (int myNum) {
+  cout << "Access denied - You must be at least 18 years old.\n";
+  cout << "Age is: " << myNum;
+}
+Example explained
+We use the try block to test some code: If the age variable is less than 18, 
+we will throw an exception, and handle it in our catch block.
+
+In the catch block, we catch the error and do something about it. 
+The catch statement takes a parameter: in our example we use an int 
+variable (myNum) (because we are throwing an exception of int type in the try block (age)),
+to output the value of age.
+
+If no error occurs (e.g. if age is 20 instead of 15, meaning it will be be greater than 18), 
+the catch block is skipped:
+
+Example
+int age = 20;
+You can also use the throw keyword to output a reference number, like a custom error number/code 
+for organizing purposes:
+
+Example
+try {
+  int age = 15;
+  if (age >= 18) {
+    cout << "Access granted - you are old enough.";
+  } else {
+    throw 505;
+  }
+}
+catch (int myNum) {
+  cout << "Access denied - You must be at least 18 years old.\n";
+  cout << "Error number: " << myNum;
+}
+Handle Any Type of Exceptions (...)
+If you do not know the throw type used in the try block, you can 
+use the "three dots" syntax (...) inside the catch block, which will handle any type of exception:
+
+Example
+try {
+  int age = 15;
+  if (age >= 18) {
+    cout << "Access granted - you are old enough.";
+  } else {
+    throw 505;
+  }
+}
+catch (...) {
+  cout << "Access denied - You must be at least 18 years old.\n";
+}

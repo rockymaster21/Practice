@@ -1,0 +1,129 @@
+/*stack is implimenting using static memory allocation[Array]*/
+#include <stdio.h>
+#define CAPACITY 5 //macro
+
+int stack[CAPACITY];
+int top = -1;
+
+int isFull(void)
+   {
+     if(top == (CAPACITY-1))
+	 {
+	  return 1;
+	 }
+	 else
+	 {
+	  return 0;
+	 }
+	}
+int isEmpty(void)
+   {
+     if(top == -1)
+	 {
+	   return 1;
+	 }
+	 else
+	 {
+	   return 0;
+	 }
+   }
+   
+void push(int ele)
+   {
+     if(isFull())
+	 {
+	   printf("stack is over flow");
+	 }
+	 else
+	 {
+	   top++;
+	   stack[top]=ele;
+	   printf("%d element is inserted\n",ele);
+	 }
+   }
+int pop(void)
+   {
+     int ele;
+     if(isEmpty())
+	 {
+	  return 0;
+	 }
+	 else
+	 {
+	  ele= stack[top];
+	  top--;
+	  return ele;
+	 }
+   }
+void peak(void)
+   {
+     if(isEmpty())
+	 { 
+	   printf("stack is empty");
+	 }
+	 else
+	 {
+	   printf("top element in stack is:");
+	   printf("%d",stack[top]);
+	 }
+   }
+void traverse()
+   {
+     if(isEmpty())
+	 {
+	   printf("stack is empty");
+	 }
+	 else
+	 {
+	   printf("the elements in stack are:");
+	   for(int i=0;i<top;i++)
+	   {
+	    printf("%d",stack[i]);
+	   }
+	 }
+   } 
+
+int main(void)
+{
+   while(1)
+   {
+	int ch;
+    printf("1.push\n");
+	printf("2.pop\n");
+	printf("3.peak\n");
+	printf("4.traverse\n");
+	printf("5.Quit\n");
+	
+	printf("Enter your choice:\n");
+	scanf("%d",&ch);
+	switch(ch)
+	{
+	 case 1:
+	        int ele;
+	        printf("Enter element to push\n");
+			scanf("%d",&ele);
+			push(ele);
+			break;
+	 case 2:
+	        int value;
+	        value=pop();
+	        printf("top value is: %d\n",value);
+	        break;
+	 case 3:
+	        peak();
+	        break;
+	 case 4:    
+	        traverse();
+	        break;
+	 case 5:
+	        printf("quiting\n");
+	        exit(0);
+	 default : 
+	        printf("invalied selection\n");
+	}
+
+   }
+  
+}
+
+

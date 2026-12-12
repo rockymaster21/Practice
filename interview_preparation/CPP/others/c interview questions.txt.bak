@@ -1,0 +1,68 @@
+c interview questions
+
+1)what are compilation steps in detail?
+2)what are the storage classes and what they are expain in detail?
+3)what is the difference between #include and const ?
+4)what is volatile keyword and when it is used?
+5)where we use combination of both volatile and  const keywords ?
+6)write the code for string is pallindrom are not?
+7)write the code for string reverse?
+9)write the code for nibble(4-bits)or byte(8-bit) swaping?
+10)write code for find odd ro even number using bitwise operator?
+11)write the code for extract the specified bits from given number?
+12)write the code for toggle the bit in an number?
+13)write the code for find the given number is power of 2 or not?
+14)write the code for represent 10 students data storage?
+15)what is the difference between structure and union?
+16)what is structure padding and how to avoid it?
+17)what are advantages of function pointers and array of function pointer?
+18)memory segmentation and its partitions?
+19)write the code for doubly linked list?
+20)what is the difference between malloc and calloc functions?
+21)write the code for size of data type without using sizeof() function?
+22)what is the functionality of free() function?
+23)what is memory leak and why it is occur?
+24)what is dangling pointer?
+25)what is void pointer?
+
+26)what is big endian and litle endian?
+
+protocols :
+
+uart :
+#######################################
+1)what is uart and its data frame?
+2)which cable is used for uart?
+3)what are the practical application?
+4)what is the difference between baud rate and bit rate?
+5)what is the first bit of data transfer?
+A:LSB bit
+
+i2c :
+#######################################
+1)what is i2c and its data frame?
+2)what is the max and min speed of i2c?
+3)what is the first bit of data transfer?
+A:MSB
+4)draw the clock diagram of i2c data frame?
+5)what is bus arbitration and clock streach?
+6)what happen if two masters communicate with same slave and its arbitration?
+7)which one is the faster data transfer i2c or spi?
+8)wjhat are the real time applications of i2c?
+
+spi :
+########################################
+1)what is spi and its data frame?
+2)what are the advantages and disadvantages of spi?
+3)what are the real time applications?
+
+
+microcontrollers :
+#######################################
+1)what are specifications of 8051 microcontrollers?
+2)what is interrupt?
+3)what are the differences between micro processor and micro controller?
+4)what are differences between RAM and ROM ?
+4)what is the booting process in Microcontrollers?
+5)what are the differences between RTOS(real time OS) and GPOS(general purpose OS)?
+6)which facter is considered for max memory storage in micro controllers?
